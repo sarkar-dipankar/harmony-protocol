@@ -1,0 +1,62 @@
+[package]
+name = "harmony-protocol"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Reverse-engineered OpenAI Harmony response format library for structured conversation handling"
+documentation = "https://docs.rs/harmony-protocol"
+homepage = "https://github.com/terraprompt/harmony-protocol"
+authors = ["Dipankar Sarkar <me@dipankar.name>"]
+
+[lib]
+name = "harmony_protocol"
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = []
+python-binding = ["pyo3", "pythonize"]
+wasm-binding = ["wasm-bindgen", "serde-wasm-bindgen", "wasm-bindgen-futures", "js-sys", "console_error_panic_hook"]
+
+[dependencies]
+anyhow = "1.0.98"
+base64 = "0.22.1"
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = { version = "1.0.140", features = ["preserve_order"] }
+serde_with = "3.12.0"
+thiserror = "2.0.12"
+fancy-regex = "0.13.0"
+regex = "1.10.3"
+rustc-hash = "1.1.0"
+bstr = "1.5.0"
+sha1 = "0.10.6"
+sha2 = "0.10.9"
+reqwest = { version = "0.12.5", default-features = false, features = [
+    "blocking",
+    "json",
+    "multipart",
+    "stream",
+    "rustls-tls",
+] }
+futures = "0.3"
+
+# Optional dependencies
+pyo3 = { version = "0.25.0", optional = true, features = [
+    "extension-module",
+    "abi3-py38",
+] }
+pythonize = { version = "0.25.0", optional = true }
+wasm-bindgen = { version = "0.2.100", optional = true, features = [
+    "serde-serialize",
+] }
+serde-wasm-bindgen = { version = "0.6.5", optional = true }
+wasm-bindgen-futures = { version = "0.4.42", optional = true }
+js-sys = { version = "0.3.69", optional = true }
+console_error_panic_hook = { version = "0.1.7", optional = true }
+
+[dev-dependencies]
+pretty_assertions = "1.4.1"
+criterion = "0.5"
+
+[[bench]]
+name = "benchmarks"
+harness = false
