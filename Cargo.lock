@@ -598,7 +598,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "harmony-response"
+name = "harmony-protocol"
 version = "0.1.0"
 dependencies = [
  "anyhow",
