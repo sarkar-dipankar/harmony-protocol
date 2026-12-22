@@ -1,5 +1,8 @@
 # Harmony Protocol
 
+[![crates.io](https://img.shields.io/crates/v/harmony-protocol)](https://crates.io/crates/harmony-protocol)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
 A reverse-engineered Rust library implementing OpenAI's Harmony response format for structured conversational AI interactions.
 
 ## ⚠️ **IMPORTANT: This Library Requires an OpenAI Model**
@@ -351,9 +354,15 @@ Results show the library can handle:
 - [API Reference](docs/api-reference.md)
 - [Reverse Engineering Notes](docs/reverse-engineering-notes.md)
 
+## Releasing
+
+1. Update `CHANGELOG.md`: move the `[Unreleased]` entries under a new `## [X.Y.Z] - YYYY-MM-DD` heading.
+2. Tag the release commit `vX.Y.Z` and push the tag (`git tag vX.Y.Z && git push origin vX.Y.Z`).
+3. The Release workflow publishes a GitHub Release with that changelog section as its notes. It fails if the section is missing. Publishing to crates.io is still done by hand (`cargo publish`).
+
 ## License
 
-This project is licensed under the Apache License 2.0.
+This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
 
 ## Disclaimer
 
