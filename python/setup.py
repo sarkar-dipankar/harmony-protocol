@@ -1,5 +1,5 @@
 from setuptools import setup, find_packages
-from pyo3_setuptools_rust import Binding, RustExtension
+from setuptools_rust import Binding, RustExtension
 
 setup(
     name="harmony-protocol",
@@ -9,7 +9,7 @@ setup(
     long_description_content_type="text/markdown",
     author="Reverse Engineer",
     author_email="reverse@engineer.dev",
-    url="https://github.com/yourusername/harmony-protocol",
+    url="https://github.com/sarkar-dipankar/harmony-protocol",
     packages=find_packages(),
     rust_extensions=[
         RustExtension(
@@ -33,8 +33,5 @@ setup(
         "Programming Language :: Rust",
     ],
     python_requires=">=3.8",
-    install_requires=[
-        "pyo3-setuptools-rust",
-    ],
     zip_safe=False,
 )
