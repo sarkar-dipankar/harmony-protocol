@@ -6,7 +6,7 @@ license = "Apache-2.0"
 description = "Reverse-engineered OpenAI Harmony response format library for structured conversation handling"
 documentation = "https://docs.rs/harmony-protocol"
 homepage = "https://github.com/terraprompt/harmony-protocol"
-authors = ["Dipankar Sarkar <me@dipankar.name>"]
+authors = ["Dipankar Sarkar <25072+dipankar@users.noreply.github.com>"]
 
 [lib]
 name = "harmony_protocol"
